@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Мониторинг тендеров</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--acc:#2f6fed;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+header.top{border-bottom:1px solid var(--line);background:var(--card);padding:16px 18px}
+header.top .inner{max-width:1080px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header.top h1{font-size:19px;margin:0}
+header.top .upd{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:18px 0 6px}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup .flabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none;color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sort{margin-left:auto}
+select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.hidden{display:none}
+.card .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pf{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;color:#fff}
+.pf-rost{background:#2f6fed}
+.pf-b2b{background:#e8842c}
+.status{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px}
+.st-analyzing{background:#fef3c7;color:#92400e}
+.st-participate{background:#d1fae5;color:#065f46}
+.st-reject{background:#fee2e2;color:#991b1b}
+.sample{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#e0e7ff;color:#3730a3}
+.card h2{font-size:15px;margin:0;line-height:1.3}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{color:var(--acc)}
+.card .tid{font-size:12px;color:var(--muted)}
+.card .meta{font-size:13px;display:grid;gap:4px}
+.card .meta .row{display:flex;justify-content:space-between;gap:10px}
+.card .meta b{font-weight:600}
+.card .desc{font-size:13px;color:#374151}
+.card .verdict{font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;align-self:flex-start}
+.v-worth{background:#d1fae5;color:#065f46}
+.v-maybe{background:#fef3c7;color:#92400e}
+.v-skip{background:#fee2e2;color:#991b1b}
+.dl{font-size:11px;color:var(--muted)}
+.dl-urgent{color:#b91c1c;font-weight:600}
+.dl-soon{color:#b45309;font-weight:600}
+.dl-over{color:#991b1b;font-weight:600}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--muted);background:var(--card);margin-top:14px}
+.back{display:inline-block;margin:16px 0 4px;color:var(--acc);text-decoration:none;font-size:14px}
+.detail h2{font-size:20px;margin:4px 0 2px}
+.detail .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.panel h3{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:220px 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.sec{font-size:14px}
+.sec p{margin:6px 0}
+ul.docs{margin:6px 0;padding-left:18px}
+ul.docs li{margin:4px 0}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:13px;color:#78350f}
+</style></head>
+<body>
+<header class="top"><div class="inner"><h1>Мониторинг тендеров</h1><span class="upd">Обновлено: 2026-11-26 16:05 (МСК)</span></div></header>
+<div class="wrap">
+  <div class="filters"><div class="fgroup"><div class="flabel">Площадка</div><div class="chips"><span class="chip on" data-f="platform" data-v="rostender">Rostender</span><span class="chip on" data-f="platform" data-v="b2b-center">B2B-Center</span></div></div><div class="fgroup"><div class="flabel">Статус решения</div><div class="chips"><span class="chip on" data-f="status" data-v="analyzing">В анализе</span><span class="chip on" data-f="status" data-v="participate">Участвуем</span><span class="chip on" data-f="status" data-v="reject">Отказ</span></div></div><div class="fgroup sort"><div class="flabel">Сортировка</div>
+       <select id="sort">
+         <option value="date" selected>По сроку подачи (ближайшие)</option>
+         <option value="price-desc">По цене (убыв.)</option>
+         <option value="price-asc">По цене (возр.)</option>
+       </select>
+     </div></div>
+  <div class="flabel" style="margin:6px 0 0">Показано: <span id="count">8</span></div>
+  <div class="grid" id="grid">
+<article class="card" data-platform="rostender" data-status="analyzing" data-price="400000" data-date="2026-12-02" data-dl="6">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/96863849.html">Разработка корпоративного сайта</a></h2>
+  <div class="tid">№ 96863849</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>до 400 000 ₽</b></div>
+    <div class="row"><span>Срок подачи</span><b>02.12.2026 <span class="dl dl-soon">осталось 6 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>предлагается участником (заказчик просит указать сроки в заявке)</b></div>
+    <div class="row"><span>Регион</span><b>Санкт-Петербург</b></div>
+  </div>
+  <div class="desc">Корпоративный сайт + отдельная страница зимнего Кубка по ралли-спринту + витрина партнёров. Фирменный стиль (чёрный/белый/оранжевый), CMS с возможностью самостоятельного обновления.</div>
+  <span class="verdict v-maybe">Под вопросом</span>
+</article>
+
+<article class="card" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-11-27" data-dl="1">
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/4680506.html">Разработка ПО для сбора информации о закупках из открытых источников в соответствии с ТЗ</a></h2>
+  <div class="tid">№ 4680506</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>Не указана</b></div>
+    <div class="row"><span>Срок подачи</span><b>27.11.2026 <span class="dl dl-urgent">осталось 1 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>предлагается участником (параметр «Срок исполнения обязательств»)</b></div>
+    <div class="row"><span>Регион</span><b>Москва</b></div>
+  </div>
+  <div class="desc">Парсинг/агрегация данных о закупках из открытых источников по ТЗ заказчика. Открытая процедура для собственных нужд.</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="rostender" data-status="analyzing" data-price="300000" data-date="2027-01-31" data-dl="66">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/96472427.html">Разработка и внедрение ИИ-агента для обработки откликов водителей на Авито и интеграции с CRM</a></h2>
+  <div class="tid">№ 96472427</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>100 000 – 300 000 ₽</b></div>
+    <div class="row"><span>Срок подачи</span><b>31.01.2027 <span class="dl">осталось 66 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>пилот 3–4 недели</b></div>
+    <div class="row"><span>Регион</span><b>Москва</b></div>
+  </div>
+  <div class="desc">ИИ-агент: обработка откликов на Авито, оценка резюме (балл 0–100), первичная переписка, занесение в CRM. Пилот на одну вакансию с расширением.</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-03" data-dl="7">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/96638459.html">ПКО/RFI: ИИ-агенты для автоматизации жизненного цикла разработки ПО (Agentic SDLC)</a></h2>
+  <div class="tid">№ 96638459</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>Без указания цены</b></div>
+    <div class="row"><span>Срок подачи</span><b>03.12.2026 <span class="dl dl-soon">осталось 7 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>не применимо (исследование рынка / RFI)</b></div>
+    <div class="row"><span>Регион</span><b>Москва</b></div>
+  </div>
+  <div class="desc">Исследование рынка готовых отечественных решений для автоматизации SDLC с использованием ИИ-агентов (мультиагентные конвейеры).</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2027-08-31" data-dl="278">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/94861647.html">Аккредитация: лендинги, чат-боты (ТГ/ВК) и веб-приложение для спецпроектов Самокат/Купер</a></h2>
+  <div class="tid">№ 94861647</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>Без указания цены</b></div>
+    <div class="row"><span>Срок подачи</span><b>31.08.2027 <span class="dl">осталось 278 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>по отдельным закупкам после аккредитации</b></div>
+    <div class="row"><span>Регион</span><b>Москва</b></div>
+  </div>
+  <div class="desc">Квалификационный отбор поставщиков для разработки лендингов, чат-ботов и клиентского веб-приложения партнёрских спецпроектов Самокат/Купер.</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="rostender" data-status="analyzing" data-price="4800000" data-date="2026-12-01" data-dl="5">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/96794656.html">Сопровождение АИС «Диалоговая нейросетевая система» (МФЦ Алтайского края)</a></h2>
+  <div class="tid">№ 96794656</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>4 800 000 ₽</b></div>
+    <div class="row"><span>Срок подачи</span><b>01.12.2026 <span class="dl dl-soon">осталось 5 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>с 01.01.2027 по 31.12.2027 (весь 2027 год)</b></div>
+    <div class="row"><span>Регион</span><b>Алтайский край (Барнаул)</b></div>
+  </div>
+  <div class="desc">Годовое сопровождение нейросетевой системы по удалённому доступу, ежемесячная оплата.</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-12-01" data-dl="5">
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/4683011.html">RFI: поставка и внедрение ПО ИИ-ассистента для правовой аналитики</a></h2>
+  <div class="tid">№ 4683011</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>Без указания цены</b></div>
+    <div class="row"><span>Срок подачи</span><b>01.12.2026 <span class="dl dl-soon">осталось 5 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>не применимо (RFI)</b></div>
+    <div class="row"><span>Регион</span><b>Москва</b></div>
+  </div>
+  <div class="desc">Запрос информации (RFI) на ИИ-ассистента для правовой аналитики. Этап анализа рынка, 1 позиция.</div>
+  <span class="verdict v-worth">Стоит участвовать</span>
+</article>
+
+<article class="card" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-11-27" data-dl="1">
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+  <h2><a href="tender/4619852.html">Внедрение корпоративной платформы генеративного ИИ и прикладных ИИ-решений (Казфосфат)</a></h2>
+  <div class="tid">№ 4619852</div>
+  <div class="meta">
+    <div class="row"><span>Начальная цена</span><b>Без указания цены (₸)</b></div>
+    <div class="row"><span>Срок подачи</span><b>27.11.2026 <span class="dl dl-urgent">осталось 1 дн.</span></b></div>
+    <div class="row"><span>Срок выполнения</span><b>по договору (оплата 100% по факту АВР)</b></div>
+    <div class="row"><span>Регион</span><b>Казахстан, г. Тараз</b></div>
+  </div>
+  <div class="desc">Корпоративная платформа генеративного ИИ + прикладные ИИ-решения. Заказчик в Казахстане, мультивалютная заявка.</div>
+  <span class="verdict v-maybe">Под вопросом</span>
+</article></div>
+  
+</div>
+<script>
+(function(){
+  var grid=document.getElementById('grid');
+  if(!grid) return;
+  var chips=Array.prototype.slice.call(document.querySelectorAll('.chip[data-f]'));
+  var state={};
+  chips.forEach(function(c){ state[c.getAttribute('data-f')]=new Set(); });
+  var sortSel=document.getElementById('sort');
+  var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  function apply(){
+    chips.forEach(function(c){
+      var f=c.getAttribute('data-f'); var v=c.getAttribute('data-v'); var on=c.classList.contains('on');
+      if(on){state[f].add(v)}else{state[f].delete(v)}
+    });
+    cards.forEach(function(card){
+      var ok=true;
+      for(var f in state){
+        if(state[f].size===0) continue;
+        if(!state[f].has(card.getAttribute('data-'+f))){ok=false;break;}
+      }
+      card.classList.toggle('hidden',!ok);
+    });
+    var visible=cards.filter(function(c){return !c.classList.contains('hidden');});
+    var s=sortSel.value;
+    visible.sort(function(a,b){
+      if(s==='date'){return (a.getAttribute('data-dl')||'9')-(b.getAttribute('data-dl')||'9') || (a.getAttribute('data-date')||'').localeCompare(b.getAttribute('data-date')||'');}
+      if(s==='price-desc'){return (parseFloat(b.getAttribute('data-price'))||0)-(parseFloat(a.getAttribute('data-price'))||0);}
+      if(s==='price-asc'){return (parseFloat(a.getAttribute('data-price'))||0)-(parseFloat(b.getAttribute('data-price'))||0);}
+      return 0;
+    });
+    var frag=document.createDocumentFragment();
+    visible.forEach(function(c){frag.appendChild(c);});
+    grid.appendChild(frag);
+    document.getElementById('count').textContent=visible.length;
+  }
+  chips.forEach(function(c){ c.addEventListener('click',function(){ c.classList.toggle('on'); apply(); }); });
+  if(sortSel) sortSel.addEventListener('change',apply);
+  apply();
+})();
+</script>
+</body></html>

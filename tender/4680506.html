@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Разработка ПО для сбора информации о закупках из открытых источников в соответствии с ТЗ — мониторинг тендеров</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--acc:#2f6fed;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+header.top{border-bottom:1px solid var(--line);background:var(--card);padding:16px 18px}
+header.top .inner{max-width:1080px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header.top h1{font-size:19px;margin:0}
+header.top .upd{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:18px 0 6px}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup .flabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none;color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sort{margin-left:auto}
+select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.hidden{display:none}
+.card .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pf{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;color:#fff}
+.pf-rost{background:#2f6fed}
+.pf-b2b{background:#e8842c}
+.status{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px}
+.st-analyzing{background:#fef3c7;color:#92400e}
+.st-participate{background:#d1fae5;color:#065f46}
+.st-reject{background:#fee2e2;color:#991b1b}
+.sample{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#e0e7ff;color:#3730a3}
+.card h2{font-size:15px;margin:0;line-height:1.3}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{color:var(--acc)}
+.card .tid{font-size:12px;color:var(--muted)}
+.card .meta{font-size:13px;display:grid;gap:4px}
+.card .meta .row{display:flex;justify-content:space-between;gap:10px}
+.card .meta b{font-weight:600}
+.card .desc{font-size:13px;color:#374151}
+.card .verdict{font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;align-self:flex-start}
+.v-worth{background:#d1fae5;color:#065f46}
+.v-maybe{background:#fef3c7;color:#92400e}
+.v-skip{background:#fee2e2;color:#991b1b}
+.dl{font-size:11px;color:var(--muted)}
+.dl-urgent{color:#b91c1c;font-weight:600}
+.dl-soon{color:#b45309;font-weight:600}
+.dl-over{color:#991b1b;font-weight:600}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--muted);background:var(--card);margin-top:14px}
+.back{display:inline-block;margin:16px 0 4px;color:var(--acc);text-decoration:none;font-size:14px}
+.detail h2{font-size:20px;margin:4px 0 2px}
+.detail .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.panel h3{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:220px 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.sec{font-size:14px}
+.sec p{margin:6px 0}
+ul.docs{margin:6px 0;padding-left:18px}
+ul.docs li{margin:4px 0}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:13px;color:#78350f}
+</style></head>
+<body>
+<header class="top"><div class="inner"><h1>Мониторинг тендеров</h1><span class="upd">Детальная страница</span></div></header>
+<div class="wrap detail">
+  <a class="back" href="index.html">← Назад к списку</a>
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+  <h2>Разработка ПО для сбора информации о закупках из открытых источников в соответствии с ТЗ</h2>
+  <div class="sub">№ 4680506 · <a href="https://www.b2b-center.ru/app/market-next/razrabotka-po-dlia-sbora-informatsii-o-zakupkakh-iz-otkrytykh-istochnikov/tender-4680506/" target="_blank" rel="noopener">открыть на площадке ↗</a></div>
+  <div class="panel"><h3>Основные сведения</h3>
+    <dl class="kv">
+      <dt>Площадка</dt><dd>B2B-Center</dd>
+      <dt>Начальная цена</dt><dd>Не указана</dd>
+      <dt>Срок подачи</dt><dd>27.11.2026 <span class="dl dl-urgent">осталось 1 дн.</span></dd>
+      <dt>Срок выполнения</dt><dd>предлагается участником (параметр «Срок исполнения обязательств»)</dd>
+      <dt>Заказчик</dt><dd>ООО «РУСЭЛПРОМ. ЭЛЕКТРИЧЕСКИЕ МАШИНЫ»</dd>
+      <dt>Регион</dt><dd>Москва</dd>
+      <dt>Статус решения</dt><dd>В анализе</dd>
+      <dt>Вывод</dt><dd>Стоит участвовать</dd>
+    </dl>
+    <div style="margin-top:10px"><span class="tag">парсинг</span><span class="tag">сбор данных</span><span class="tag">закупки</span><span class="tag">ПО</span><span class="tag">агрегатор</span></div>
+  </div>
+  <div class="panel"><h3>Краткое описание</h3><div class="sec"><p>Парсинг/агрегация данных о закупках из открытых источников по ТЗ заказчика. Открытая процедура для собственных нужд.</p></div></div>
+  
+    <div class="panel"><h3>Глубокий анализ</h3>
+      <div class="sec">
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:0">Суть закупки</h3><p>Разработка ПО для сбора информации о закупках из открытых источников по ТЗ организатора. Открытая процедура, для собственных нужд, 1 позиция. Опубликована 13.11.2026, окончание приёма заявок 27.11.2026 12:00 (МСК), итоги 02.12.2026. Адрес: Москва, проспект Вернадского, 37.</p>
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Требования</h3><p>Обязательные документы в заявке: карточка контрагента (наименование/ИНН/контакты), заявка на участие (КП в свободной форме), техническое описание предложения, сведения об опыте аналогичных договоров. Параметры заявки: предлагаемые условия оплаты и срок исполнения обязательств. Цена без НДС, аналоги разрешены, автопродление 30 минут.</p>
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Риски</h3><p>Бюджет не указан. ТЗ доступно только зарегистрированным/аккредитованным участникам (нужно проверить доступ). Дедлайн завтра 12:00 — крайне сжатые сроки. Заявок пока 0.</p>
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Документация</h3><ul class="docs"><li>ТЗ и пакет документов — доступны зарегистрированным пользователям — не скачаны (проверить доступ)</li></ul>
+        <div class="warn" style="margin-top:12px"><b>Вывод:</b> Прямое попадание в профиль (сбор/парсинг данных о закупках — по сути то, чем занимается само агентство). Главный риск — дедлайн завтра 12:00 и скрытая цена. Если заявка посильна за сутки — стоит участвовать.</div>
+      </div>
+    </div>
+</div>
+</body></html>
