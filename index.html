@@ -32,6 +32,9 @@ select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size
 .st-reject{background:#fee2e2;color:#991b1b}
 .sample{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#e0e7ff;color:#3730a3}
 .new{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:#dcfce7;color:#166534}
+.fav-btn{margin-left:auto;border:none;background:none;font-size:20px;cursor:pointer;color:#cbd5e1;line-height:1;padding:0 2px;transition:color .15s}
+.fav-btn:hover{color:#f59e0b}
+.fav-btn.on{color:#f59e0b}
 .card h2{font-size:15px;margin:0;line-height:1.3}
 .card h2 a{color:inherit;text-decoration:none}
 .card h2 a:hover{color:var(--acc)}
@@ -67,7 +70,7 @@ ul.docs li{margin:4px 0}
 <body>
 <header class="top"><div class="inner"><h1>Мониторинг тендеров</h1><span class="upd">Обновлено: 2026-12-14 20:52 (МСК)</span></div></header>
 <div class="wrap">
-  <div class="filters"><div class="fgroup"><div class="flabel">Площадка</div><div class="chips"><span class="chip on" data-f="platform" data-v="rostender">Rostender</span><span class="chip on" data-f="platform" data-v="b2b-center">B2B-Center</span></div></div><div class="fgroup"><div class="flabel">Статус решения</div><div class="chips"><span class="chip on" data-f="status" data-v="analyzing">В анализе</span><span class="chip on" data-f="status" data-v="participate">Участвуем</span><span class="chip on" data-f="status" data-v="reject">Отказ</span></div></div><div class="fgroup sort"><div class="flabel">Сортировка</div>
+  <div class="filters"><div class="fgroup"><div class="flabel">Площадка</div><div class="chips"><span class="chip on" data-f="platform" data-v="rostender">Rostender</span><span class="chip on" data-f="platform" data-v="b2b-center">B2B-Center</span></div></div><div class="fgroup"><div class="flabel">Статус решения</div><div class="chips"><span class="chip on" data-f="status" data-v="analyzing">В анализе</span><span class="chip on" data-f="status" data-v="participate">Участвуем</span><span class="chip on" data-f="status" data-v="reject">Отказ</span></div></div><div class="fgroup"><div class="flabel">Избранное</div><div class="chips"><span class="chip" data-f="fav" data-v="1">★ Только избранное</span></div></div><div class="fgroup sort"><div class="flabel">Сортировка</div>
        <select id="sort">
          <option value="date" selected>По сроку подачи (ближайшие)</option>
          <option value="price-desc">По цене (убыв.)</option>
@@ -76,8 +79,8 @@ ul.docs li{margin:4px 0}
      </div></div>
   <div class="flabel" style="margin:6px 0 0">Показано: <span id="count">11</span> · скрыто с истёкшим сроком: 7</div>
   <div class="grid" id="grid">
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="300000" data-date="2027-01-31" data-dl="48">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="96472427" data-platform="rostender" data-status="analyzing" data-price="300000" data-date="2027-01-31" data-dl="48">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="96472427" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/96472427.html">Разработка и внедрение ИИ-агента для обработки откликов водителей на Авито и интеграции с CRM</a></h2>
   <div class="tid">№ 96472427</div>
   <div class="meta">
@@ -90,8 +93,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2027-08-31" data-dl="260">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="94861647" data-platform="rostender" data-status="analyzing" data-price="" data-date="2027-08-31" data-dl="260">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="94861647" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/94861647.html">Аккредитация: лендинги, чат-боты (ТГ/ВК) и веб-приложение для спецпроектов Самокат/Купер</a></h2>
   <div class="tid">№ 94861647</div>
   <div class="meta">
@@ -104,8 +107,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-24" data-dl="10">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="97271501" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-24" data-dl="10">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="97271501" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97271501.html">Нейросетевой агент (НСА) для горячей линии «Светлая линия 220» (ПАО «Россети»)</a></h2>
   <div class="tid">№ 97271501</div>
   <div class="meta">
@@ -118,8 +121,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-maybe">Под вопросом</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-15" data-dl="1">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="97199694" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-15" data-dl="1">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="97199694" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97199694.html">ИИ-ассистент по архиву корпоративной почты (3 лота)</a></h2>
   <div class="tid">№ 97199694</div>
   <div class="meta">
@@ -132,8 +135,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-12-21" data-dl="7">
-  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="4716614" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-12-21" data-dl="7">
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="4716614" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/4716614.html">ИИ-ассистент по подбору и анализу отработок буровых долот (ИАПД)</a></h2>
   <div class="tid">№ 4716614</div>
   <div class="meta">
@@ -146,8 +149,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-12-25" data-dl="11">
-  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span></div>
+<article class="card" data-id="4718233" data-platform="b2b-center" data-status="analyzing" data-price="" data-date="2026-12-25" data-dl="11">
+  <div class="badges"><span class="pf pf-b2b">B2B-Center</span><span class="status st-analyzing">В анализе</span><button class="fav-btn" data-id="4718233" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/4718233.html">Голосовой ИИ-ассистент для центра бронирования Cosmos Hotel Group</a></h2>
   <div class="tid">№ 4718233</div>
   <div class="meta">
@@ -160,8 +163,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-18" data-dl="4">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span></div>
+<article class="card" data-id="97403578" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-18" data-dl="4">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span><button class="fav-btn" data-id="97403578" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97403578.html">Сайт dzen.ru/about: дизайн, лендинги, спецпроекты, виджеты (ООО «ВК» / Дзен)</a></h2>
   <div class="tid">№ 97403578</div>
   <div class="meta">
@@ -174,8 +177,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-21" data-dl="7">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span></div>
+<article class="card" data-id="95296753" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-21" data-dl="7">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span><button class="fav-btn" data-id="95296753" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/95296753.html">Чат-платформа и платформа чат-ботов (Банк «Мир Привилегий»)</a></h2>
   <div class="tid">№ 95296753</div>
   <div class="meta">
@@ -188,8 +191,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-maybe">Под вопросом</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-18" data-dl="4">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span></div>
+<article class="card" data-id="97423141" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-18" data-dl="4">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span><button class="fav-btn" data-id="97423141" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97423141.html">Доработки CRM на платформе BPMSoft (ЕАБР)</a></h2>
   <div class="tid">№ 97423141</div>
   <div class="meta">
@@ -202,8 +205,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-maybe">Под вопросом</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-25" data-dl="11">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span></div>
+<article class="card" data-id="97360683" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-25" data-dl="11">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span><button class="fav-btn" data-id="97360683" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97360683.html">Внедрение CRM для B2B (ВинЛаб, NOVABEV GROUP)</a></h2>
   <div class="tid">№ 97360683</div>
   <div class="meta">
@@ -216,8 +219,8 @@ ul.docs li{margin:4px 0}
   <span class="verdict v-worth">Стоит участвовать</span>
 </article>
 
-<article class="card" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-15" data-dl="1">
-  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span></div>
+<article class="card" data-id="97319025" data-platform="rostender" data-status="analyzing" data-price="" data-date="2026-12-15" data-dl="1">
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span><span class="new">NEW</span><button class="fav-btn" data-id="97319025" title="В избранное" aria-pressed="false">☆</button></div>
   <h2><a href="tender/97319025.html">Сопровождение цифровой платформы конкурса «Знать. Любить. Гордиться!» (АНО «Больше, чем путешествие»)</a></h2>
   <div class="tid">№ 97319025</div>
   <div class="meta">
@@ -240,17 +243,43 @@ ul.docs li{margin:4px 0}
   chips.forEach(function(c){ state[c.getAttribute('data-f')]=new Set(); });
   var sortSel=document.getElementById('sort');
   var cards=Array.prototype.slice.call(document.querySelectorAll('.card'));
+  // избранное (localStorage)
+  var favKey='favs';
+  var favs=[];
+  try{ favs=JSON.parse(localStorage.getItem(favKey)||'[]'); }catch(e){ favs=[]; }
+  if(!Array.isArray(favs)) favs=[];
+  function favSet(){ return new Set(favs); }
+  function saveFavs(){ try{ localStorage.setItem(favKey, JSON.stringify(favs)); }catch(e){} }
+  function syncFavBtn(btn){
+    var on=favs.indexOf(btn.getAttribute('data-id'))>=0;
+    btn.classList.toggle('on',on);
+    btn.setAttribute('aria-pressed', on?'true':'false');
+    btn.textContent = on?'★':'☆';
+  }
+  Array.prototype.slice.call(document.querySelectorAll('.fav-btn')).forEach(function(btn){
+    syncFavBtn(btn);
+    btn.addEventListener('click', function(){
+      var id=btn.getAttribute('data-id');
+      var i=favs.indexOf(id);
+      if(i>=0){ favs.splice(i,1); } else { favs.push(id); }
+      saveFavs(); syncFavBtn(btn); apply();
+    });
+  });
   function apply(){
     chips.forEach(function(c){
       var f=c.getAttribute('data-f'); var v=c.getAttribute('data-v'); var on=c.classList.contains('on');
       if(on){state[f].add(v)}else{state[f].delete(v)}
     });
+    var favOn = state['fav'] && state['fav'].has('1');
+    var fs = favSet();
     cards.forEach(function(card){
       var ok=true;
       for(var f in state){
+        if(f==='fav') continue;
         if(state[f].size===0) continue;
         if(!state[f].has(card.getAttribute('data-'+f))){ok=false;break;}
       }
+      if(ok && favOn && !fs.has(card.getAttribute('data-id'))) ok=false;
       card.classList.toggle('hidden',!ok);
     });
     var visible=cards.filter(function(c){return !c.classList.contains('hidden');});
