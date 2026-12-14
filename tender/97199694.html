@@ -93,6 +93,18 @@ ul.docs li{margin:4px 0}
       <div class="sec">
         <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:0">Суть закупки</h3><p>ИИ-ассистент отвечает на вопросы сотрудников по архиву корпоративной почты: находит ответ в письмах/вложениях и присылает справку со ссылками на письма-источники. 3 лота: Лот 1 — разработка (АСУ «Первая форма»), Лот 2 — поставка сервера, Лот 3 — доступ к LLM по API. Архив ~3 ТБ (378 ящиков, до 2 млн писем), ~20 пользователей.</p>
         
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Суть</h3>
+    <ul class="docs"><li>RAG-ассистент: ответы на вопросы по архиву корпоративной почты</li><li>Справка со ссылками на письма-источники</li><li>3 лота: разработка + поставка сервера + LLM по API</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Технологии</h3>
+    <ul class="docs"><li>LLM: DeepSeek-V4-Pro (агент), Qwen (проверка), Giga-Embeddings (векторы)</li><li>RAG, векторный поиск (размерность ≤4000)</li><li>Парсинг вложений (PDF/DOCX/архивы с паролем)</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Требования</h3>
+    <ul class="docs"><li>Архив ~3 ТБ (378 ящиков, до 2 млн писем), ~20 пользователей</li><li>On-premise сервер + LLM по API внешнего провайдера</li><li>Интеграция с BPM-платформой «Первая форма»</li><li>152-ФЗ, корректный отказ ≥90%</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Риски</h3>
+    <ul class="docs"><li>Запрос ценовой информации (не конкурс)</li><li>Объёмный архив — нужна серьёзная RAG-инфраструктура</li></ul>
+  
         <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Требования</h3><p>LLM (DeepSeek-V4-Pro агент, Qwen проверка, Giga-Embeddings векторы), RAG, векторный поиск (размерность ≤4000), парсинг вложений (PDF/DOCX/архивы с паролем). Серверная часть on-premise на сервере заказчика, LLM по API внешнего провайдера. Интеграция с «Первой формой». 152-ФЗ. Метрики качества (корректный отказ ≥90%).</p>
         <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Риски</h3><p>Ранний этап (запрос ценовой информации, не конкурс). Объёмный архив (3 ТБ, 2 млн писем) требует серьёзной RAG-инфраструктуры. Проводится через ЭТП Росэлторг.</p>
         <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Документация</h3><ul class="docs"><li>ТЗ Лот 1/2/3 + запрос ценовой информации — прочитаны</li></ul>
