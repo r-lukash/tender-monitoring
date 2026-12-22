@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Корпоративный портал для автоматизации процессов (ЧУЗ «КБ «РЖД-Медицина», Красноярск) — мониторинг тендеров</title>
+<style>
+:root{--bg:#f4f6f9;--card:#ffffff;--ink:#1f2430;--muted:#6b7280;--line:#e5e7eb;--acc:#2f6fed;}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.45}
+.wrap{max-width:1080px;margin:0 auto;padding:20px 18px 60px}
+header.top{border-bottom:1px solid var(--line);background:var(--card);padding:16px 18px}
+header.top .inner{max-width:1080px;margin:0 auto;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+header.top h1{font-size:19px;margin:0}
+header.top .upd{color:var(--muted);font-size:13px}
+.filters{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin:18px 0 6px}
+.fgroup{display:flex;flex-direction:column;gap:6px}
+.fgroup .flabel{font-size:12px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:13px;cursor:pointer;user-select:none;color:var(--ink)}
+.chip.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.sort{margin-left:auto}
+select{border:1px solid var(--line);border-radius:8px;padding:7px 10px;font-size:13px;background:var(--card)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card.hidden{display:none}
+.card .badges{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.pf{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;color:#fff}
+.pf-rost{background:#2f6fed}
+.pf-b2b{background:#e8842c}
+.status{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px}
+.st-analyzing{background:#fef3c7;color:#92400e}
+.st-participate{background:#d1fae5;color:#065f46}
+.st-reject{background:#fee2e2;color:#991b1b}
+.sample{font-size:11px;font-weight:600;padding:3px 9px;border-radius:6px;background:#e0e7ff;color:#3730a3}
+.new{font-size:11px;font-weight:700;padding:3px 9px;border-radius:6px;background:#fee2e2;color:#dc2626}
+.fav-btn{margin-left:auto;border:none;background:none;font-size:20px;cursor:pointer;color:#cbd5e1;line-height:1;padding:0 2px;transition:color .15s}
+.fav-btn:hover{color:#f59e0b}
+.fav-btn.on{color:#f59e0b}
+.card h2{font-size:15px;margin:0;line-height:1.3}
+.card h2 a{color:inherit;text-decoration:none}
+.card h2 a:hover{color:var(--acc)}
+.card .tid{font-size:12px;color:var(--muted)}
+.card .meta{font-size:13px;display:grid;gap:4px}
+.card .meta .row{display:flex;justify-content:space-between;gap:10px}
+.card .meta b{font-weight:600}
+.card .desc{font-size:13px;color:#374151}
+.card .verdict{font-size:12px;font-weight:600;padding:4px 9px;border-radius:6px;align-self:flex-start}
+.v-worth{background:#d1fae5;color:#065f46}
+.v-maybe{background:#fef3c7;color:#92400e}
+.v-skip{background:#fee2e2;color:#991b1b}
+.dl{font-size:11px;color:var(--muted)}
+.dl-urgent{color:#b91c1c;font-weight:600}
+.dl-soon{color:#b45309;font-weight:600}
+.dl-over{color:#991b1b;font-weight:600}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:40px;text-align:center;color:var(--muted);background:var(--card);margin-top:14px}
+.back{display:inline-block;margin:16px 0 4px;color:var(--acc);text-decoration:none;font-size:14px}
+.detail h2{font-size:20px;margin:4px 0 2px}
+.detail .sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:12px 0}
+.panel h3{margin:0 0 10px;font-size:15px}
+.kv{display:grid;grid-template-columns:220px 1fr;gap:8px 14px;font-size:14px}
+.kv dt{color:var(--muted)}
+.kv dd{margin:0;font-weight:500}
+.sec{font-size:14px}
+.sec p{margin:6px 0}
+ul.docs{margin:6px 0;padding-left:18px}
+ul.docs li{margin:4px 0}
+.tag{display:inline-block;background:#eef2ff;color:#3730a3;border-radius:6px;padding:2px 8px;font-size:12px;margin:2px 4px 2px 0}
+.warn{background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px 14px;font-size:13px;color:#78350f}
+</style></head>
+<body>
+<header class="top"><div class="inner"><h1>Мониторинг тендеров</h1><span class="upd">Детальная страница</span></div></header>
+<div class="wrap detail">
+  <a class="back" href="index.html">← Назад к списку</a>
+  <div class="badges"><span class="pf pf-rost">Rostender</span><span class="status st-analyzing">В анализе</span></div>
+  <h2>Корпоративный портал для автоматизации процессов (ЧУЗ «КБ «РЖД-Медицина», Красноярск)</h2>
+  <div class="sub">№ 97584906 · <a href="https://rostender.info/tender/97584906" target="_blank" rel="noopener">открыть на площадке ↗</a></div>
+  <div class="panel"><h3>Основные сведения</h3>
+    <dl class="kv">
+      <dt>Площадка</dt><dd>Rostender</dd>
+      <dt>Начальная цена</dt><dd>420 000 ₽</dd>
+      <dt>Срок подачи</dt><dd>24.12.2026 <span class="dl dl-urgent">осталось 2 дн.</span></dd>
+      <dt>Срок выполнения</dt><dd>12 месяцев</dd>
+      <dt>Заказчик</dt><dd>ЧУЗ «КБ «РЖД-Медицина» г. Красноярск</dd>
+      <dt>Регион</dt><dd>Красноярск</dd>
+      <dt>Статус решения</dt><dd>В анализе</dd>
+      <dt>Вывод</dt><dd>Не стоит</dd>
+    </dl>
+    <div style="margin-top:10px"><span class="tag">корпоративный портал</span><span class="tag">SaaS</span><span class="tag">интранет</span><span class="tag">медицина</span></div>
+  </div>
+  <div class="panel"><h3>Краткое описание</h3><div class="sec"><p>Доступ к готовому корпоративному порталу (SaaS) для мед. организации: 12 функциональных модулей. ПО должно быть в Реестре российского ПО.</p></div></div>
+  
+    <div class="panel"><h3>Глубокий анализ</h3>
+      <div class="sec">
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:0">Суть закупки</h3><p>Предоставление неисключительного права на доступ к цифровому корпоративному порталу как облачной SaaS-услуге для автоматизации внутренних процессов клинической больницы «РЖД-Медицина» (Красноярск). Это закупка готового продукта, а не разработка под заказ: исполнитель даёт доступ администратора и настраивает роли, дальнейшее администрирование — заказчик.</p>
+        
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Суть</h3>
+    <ul class="docs"><li>Доступ к готовому корпоративному порталу (SaaS) для мед. организации</li><li>Передача прав администратора + настройка ролей и пользователей</li><li>Доработка модулей по запросу без доп. платы</li><li>Срок 12 месяцев, оплата раз в квартал</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Функциональные модули (12)</h3>
+    <ul class="docs"><li>Учёт нежелательных событий со стратификацией рисков</li><li>Обработка заявок во вспомогательные службы</li><li>Внутренние аудиты</li><li>Библиотека знаний (СОП, чек-листы, версионирование)</li><li>Корпоративная соцсеть (чаты, новости, опросы)</li><li>Календарь событий, дашборды и ситуационный центр</li><li>Семантический поиск + OCR распознавание PDF</li><li>Интеграция с МАХ-ботами, внутренние чаты, модуль «Персонал»</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Требования</h3>
+    <ul class="docs"><li>ПО в Реестре российского ПО</li><li>2FA, ролевая модель, журнал аудита, 24/7</li><li>152-ФЗ, ФСТЭК, резервное копирование</li><li>ИИ/OCR — локализованы, на инфраструктуре исполнителя в РФ</li></ul>
+  
+    <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:14px 0 2px">Риски</h3>
+    <ul class="docs"><li>Готовый SaaS: нужен вендор с продуктом в реестре</li><li>Бюджет 420 тыс ₽/год (мелкий)</li><li>Не разработка под заказ — не наш профиль</li></ul>
+  
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Требования</h3><p>ПО обязательно в Реестре российского ПО. 12 функциональных модулей: нежелательные события, заявки в службы, внутренние аудиты, библиотека знаний, соцсеть, календарь, дашборды, семантический поиск, OCR, интеграция с МАХ-ботами, чаты, модуль «Персонал». 2FA, роли/права, журнал аудита, 24/7, резервное копирование, 152-ФЗ/ФСТЭК. Модули ИИ и OCR — только на инфраструктуре Лицензиара в РФ, без внешних облаков.</p>
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Риски</h3><p>Это готовое SaaS-решение — участвовать может только вендор с уже существующим медицинским корпоративным порталом в реестре российского ПО. Бюджет 420 тыс ₽/год. Оплата раз в квартал.</p>
+        <h3 style="font-size:13px;text-transform:uppercase;color:var(--muted);margin:12px 0 0">Документация</h3><ul class="docs"><li>ТЗ «Корпоративный портал» + договор + НМЦД — прочитаны</li></ul>
+        <div class="warn" style="margin-top:12px"><b>Вывод:</b> Не наш формат: заказчик покупает доступ к готовому SaaS-порталу с ИИ/OCR-модулями, а не разработку. Участвовать имеет смысл только вендору такого продукта.</div>
+      </div>
+    </div>
+</div>
+</body></html>
